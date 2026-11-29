@@ -1,0 +1,12 @@
+{
+  "id": "example.hello-plugin",
+  "name": "Hello plugin",
+  "version": "1.0.0",
+  "author": "Your Name",
+  "description": "Example manifest: metadata and settings only.",
+  "settings": [
+    { "key": "greeting", "title": "Greeting", "type": "text", "default": "Hi" },
+    { "key": "loud", "title": "Loud mode", "type": "toggle", "default": "false" },
+    { "key": "mode", "title": "Mode", "type": "choice", "default": "a", "options": ["a", "b"] }
+  ]
+}

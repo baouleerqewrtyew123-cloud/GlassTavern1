@@ -1,0 +1,15 @@
+// Example built-in plugin (not compiled). Copy into app/src/main/java/app/glasstavern/ as ExamplePlugin.kt.
+object ExamplePlugin {
+    const val ID = "example.hello"
+    val manifest = PluginManifest(
+        id = ID, name = "Hello", version = "1.0.0", author = "You", description = "Adds a hint under assistant messages.",
+        settings = listOf(PluginSettingDef("text", "Hint text", "text", "Hello!")),
+    )
+}
+// In PluginRegistry.init:
+//   registerBuiltIn(ExamplePlugin.manifest) { ctx, m, _ ->            // message decorator (UI under messages)
+//       if (m.role == "assistant") Text(ctx.setting("text"), fontSize = 10.sp)
+//   }
+//   registerPanel(ExamplePlugin.ID, false) { /* optional panel in the plugin manager */ }
+// Prompt integration: put text into Message.inject (MsgInject) when the user sends; PluginHooks.injects() feeds Prompt.assemble.
+// Always run plugin logic through PluginHooks.safe(ID, fallback) { ... } and check vm.pluginEnabled(ID) first.
